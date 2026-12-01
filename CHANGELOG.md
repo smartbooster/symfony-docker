@@ -1,5 +1,10 @@
 CHANGELOG for 1.x
 ===================
+## v1.4.8 - (2026-12-01)
+### Changed
+- `.github/workflows/build.yml` add PHP 8.5 to the build matrix and publish its image (`php8.5` tag) alongside PHP 8.4.
+- `.github/workflows/build.yml` remove PHP 8.1, 8.2 and 8.3 from the build matrix as they are no longer used in our projects.
+
 ## v1.4.7 - (2026-11-25)
 ### Changed
 - `Dockerfile` make the image compatible with PHP 8.5: opcache is built into PHP core since 8.5, so `opcache` is now only installed as an extension on PHP 8.4 (`PHP_VERSION_ID < 80500`).
