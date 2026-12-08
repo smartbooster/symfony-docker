@@ -24,7 +24,7 @@ services:
       NODE_OPTIONS: ${NODE_OPTIONS:-}
 
   mysql:
-    image: mysql:${MYSQL_VERSION}
+    image: mysql:${MYSQL_ADDON_VERSION}
     environment:
       MYSQL_DATABASE: ${APPLICATION:-project_database}
       MYSQL_ROOT_PASSWORD: root

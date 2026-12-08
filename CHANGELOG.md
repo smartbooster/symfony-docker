@@ -1,5 +1,17 @@
 CHANGELOG for 1.x
 ===================
+## v1.5.0 - (2026-12-08)
+### Changed
+- Back to the Clever Cloud `MYSQL_ADDON_VERSION` variable, with the minor only (`8.4`), instead of `MYSQL_VERSION` (`8.4.8`) : the patch is not
+  needed by Doctrine, DBAL only compares the version to the thresholds of its platforms (`8.0.0`, `8.4.0`).
+  - `.env.skeleton`, `docker-compose.yml` (`mysql:${MYSQL_ADDON_VERSION}` image), `.gitlab-ci.yml` (`mysql:8.4` service and CI variable) and `README.md`.
+  - `install.mk` generates `server_version: "%env(resolve:MYSQL_ADDON_VERSION)%.0"` in `doctrine.yaml` : the `.0` is required, for `version_compare()`
+    `8.4` is lower than `8.4.0`, so Doctrine would pick the MySQL 8.0 platform and trigger a deprecation.
+
+### TODO When updating
+- Replace `MYSQL_VERSION=8.4.8` by `MYSQL_ADDON_VERSION=8.4` in the project `.env` (remove `MYSQL_VERSION`), update the `test` job of `.gitlab-ci.yml`
+  and set `server_version: "%env(resolve:MYSQL_ADDON_VERSION)%.0"` in `config/packages/doctrine.yaml`.
+
 ## v1.4.7 - (2026-11-25)
 ### Changed
 - `Dockerfile` make the image compatible with PHP 8.5: opcache is built into PHP core since 8.5, so `opcache` is now only installed as an extension on PHP 8.4 (`PHP_VERSION_ID < 80500`).
