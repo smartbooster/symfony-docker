@@ -33,7 +33,7 @@ install-symfony: ## Install a new fresh version of symfony
 	rm -rf project
 	make init-rw-files
 	# Fix doctrine.yaml + removal of unnecessary bundles/files from SF webapp
-	sed '3,4c\        url: "%env(resolve:MYSQL_ADDON_URI)%"\n        server_version: "%env(resolve:MYSQL_VERSION)%"' -i config/packages/doctrine.yaml
+	sed '3,4c\        url: "%env(resolve:MYSQL_ADDON_URI)%"\n        server_version: "%env(resolve:MYSQL_ADDON_VERSION)%.0"' -i config/packages/doctrine.yaml
 	sed '5,8d' -i config/packages/doctrine.yaml
 	rm config/packages/messenger.yaml
 	docker compose exec --user=dev php composer remove symfony/doctrine-messenger symfony/notifier symfony/asset-mapper symfony/stimulus-bundle symfony/ux-turbo
